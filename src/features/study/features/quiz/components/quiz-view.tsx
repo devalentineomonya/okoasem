@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, XCircle, RotateCcw, Trophy } from 'lucide-react';
-import { CourseUnit } from '../types';
-import { MathText } from './MathText';
+import { CourseUnit } from '@/types/course';
+import { MathText } from '@/components/math-text';
 
 interface Props {
   unit: CourseUnit;

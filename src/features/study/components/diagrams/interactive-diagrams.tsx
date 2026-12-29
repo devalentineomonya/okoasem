@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { ReactFlow, Node, Edge, MarkerType, Position } from '@xyflow/react';
-import { DiagramId } from '../types';
+import { DiagramId } from '@/types/course';
 import {
   DwmSchemaFlow,
   SinaiSchemaFlow,
@@ -8,13 +8,13 @@ import {
   KddProcessFlow,
   KbsSemNetFlow,
   KbsSearchGraphFlow,
-} from './ExamFlowDiagrams';
+} from './exam-flow-diagrams';
 import {
   RocCurveChart,
   NormalCurvesChart,
   RegressionChartLab,
   KMeansChartStepper,
-} from './MathCharts';
+} from './math-charts';
 
 interface Props {
   diagramId: DiagramId;
@@ -359,11 +359,14 @@ const EtlPipelineExplorer: React.FC<{ accent: string }> = ({ accent }) => {
           edges={edges}
           onNodeClick={(_, node) => setSelectedId(node.id)}
           fitView
-          fitViewOptions={{ padding: 0.12 }}
+          fitViewOptions={{ padding: 0.08 }}
+          minZoom={0.2}
           nodesDraggable={false}
           nodesConnectable={false}
           panOnDrag={false}
           zoomOnScroll={false}
+          zoomOnPinch={false}
+          zoomOnDoubleClick={false}
           preventScrolling={false}
           proOptions={{ hideAttribution: true }}
           style={{ background: 'transparent' }}
@@ -395,7 +398,7 @@ const ConfusionMatrixLab: React.FC<{ accent: string }> = ({ accent }) => {
       <div className="diagram-head">
         <span className="diagram-label">Interactive Lab · Confusion Matrix & Classification Metrics</span>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: 12 }}>
         <div>
           {[
             ['True Positive (TP)', tp, setTp],
@@ -574,7 +577,7 @@ const RegressionExplorer: React.FC<{ accent: string }> = ({ accent }) => {
         </button>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 16, alignItems: 'center' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(250px, 100%), 1fr))', gap: 12, alignItems: 'center' }}>
         <svg viewBox="0 0 470 215" style={{ width: '100%', background: 'var(--bg-surface)', borderRadius: 9, border: '1px solid var(--border-subtle)' }}>
           <line x1="40" y1="190" x2="450" y2="190" stroke="var(--border-strong)" />
           <line x1="40" y1="15" x2="40" y2="190" stroke="var(--border-strong)" />
@@ -723,11 +726,14 @@ const KbsArchitectureBlueprint: React.FC<{ accent: string }> = ({ accent }) => {
           edges={edges}
           onNodeClick={(_, node) => setActiveId(node.id)}
           fitView
-          fitViewOptions={{ padding: 0.12 }}
+          fitViewOptions={{ padding: 0.08 }}
+          minZoom={0.2}
           nodesDraggable={false}
           nodesConnectable={false}
           panOnDrag={false}
           zoomOnScroll={false}
+          zoomOnPinch={false}
+          zoomOnDoubleClick={false}
           preventScrolling={false}
           proOptions={{ hideAttribution: true }}
           style={{ background: 'transparent' }}
@@ -782,7 +788,7 @@ const ChainingTracer: React.FC<{ accent: string }> = ({ accent }) => {
         ))}
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 10 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(230px, 100%), 1fr))', gap: 10 }}>
         <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', borderRadius: 9, padding: 12 }}>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-muted)', marginBottom: 6 }}>WORKING MEMORY / GOAL STACK</div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>

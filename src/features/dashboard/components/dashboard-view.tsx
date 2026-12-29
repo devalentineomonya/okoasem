@@ -13,13 +13,11 @@ import {
   Play,
   CheckCircle2,
 } from 'lucide-react';
-import { PHASE_1_UNITS, SEVEN_DAY_PLAN, UPCOMING_UNITS } from '../data';
-import { UnitId } from '../types';
-import { CardRating } from './FlashcardsView';
-import { NodeStatus } from './RoadmapCanvas';
+import { PHASE_1_UNITS, SEVEN_DAY_PLAN, UPCOMING_UNITS } from '@/data/courses';
+import { CardRating, NodeStatus, StudyTab, UnitId } from '@/types/course';
 
 interface Props {
-  onOpenUnit: (id: UnitId, initialTab?: 'notes' | 'papers' | 'flashcards' | 'quiz') => void;
+  onOpenUnit: (id: UnitId, initialTab?: StudyTab) => void;
   moduleStatuses: Record<string, NodeStatus>;
   flashcardRatings: Record<string, CardRating>;
   practicedQA: Record<string, boolean>;

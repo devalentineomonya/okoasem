@@ -1,7 +1,7 @@
 import React from 'react';
 import { Handle, Position, NodeProps } from '@xyflow/react';
 import { Check, Play, FileText, HelpCircle } from 'lucide-react';
-import { NodeStatus } from './RoadmapCanvas';
+import { NodeStatus } from '@/types/course';
 
 const hiddenHandleStyle: React.CSSProperties = {
   opacity: 0,

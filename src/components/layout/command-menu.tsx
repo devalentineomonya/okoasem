@@ -12,9 +12,9 @@ import {
   Layers,
   Map as MapIcon,
 } from 'lucide-react';
-import { PHASE_1_UNITS } from '../data';
-import { UnitId } from '../types';
-import { StudyTab } from './UnitWorkspace';
+import { PHASE_1_UNITS } from '@/data/courses';
+import { UnitId } from '@/types/course';
+import { StudyTab } from '@/types/course';
 
 interface Props {
   open: boolean;
@@ -36,7 +36,7 @@ interface CmdItem {
   action: () => void;
 }
 
-export const SearchModal: React.FC<Props> = ({
+export const CommandMenu: React.FC<Props> = ({
   open,
   theme,
   onToggleTheme,

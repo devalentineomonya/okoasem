@@ -1,4 +1,4 @@
-import { CourseUnit } from '../types';
+import { CourseUnit } from '@/types/course';
 
 export const DA_UNIT: CourseUnit = {
   id: 'da',

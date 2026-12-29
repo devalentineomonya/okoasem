@@ -1,10 +1,10 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { Eye, EyeOff, CheckCircle2, FileText, Filter, ArrowUpRight, Sparkles } from 'lucide-react';
 import { parseAsString, useQueryState } from 'nuqs';
-import { CourseUnit } from '../types';
-import { InteractiveDiagram } from './InteractiveDiagrams';
-import { RichLine } from './MathText';
-import { StructuredQuestion } from './StructuredQuestion';
+import { CourseUnit } from '@/types/course';
+import { InteractiveDiagram } from '@/features/study/components/diagrams/interactive-diagrams';
+import { RichLine } from '@/components/math-text';
+import { StructuredQuestion } from '@/components/structured-question';
 
 interface Props {
   unit: CourseUnit;

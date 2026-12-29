@@ -10,12 +10,9 @@ import {
 import '@xyflow/react/dist/style.css';
 import { Move, Lock } from 'lucide-react';
 import { parseAsBoolean, useQueryState } from 'nuqs';
-import { CourseUnit, UnitId } from '../types';
-import { PHASE_1_UNITS } from '../data';
-import { CoreNodeData, ROADMAP_NODE_TYPES, SubNodeData } from './RoadmapFlowNodes';
-import { StudyTab } from './UnitWorkspace';
-
-export type NodeStatus = 'todo' | 'progress' | 'done';
+import { CourseUnit, NodeStatus, StudyTab, UnitId } from '@/types/course';
+import { PHASE_1_UNITS } from '@/data/courses';
+import { CoreNodeData, ROADMAP_NODE_TYPES, SubNodeData } from './roadmap-flow-nodes';
 
 interface Props {
   unit: CourseUnit;
@@ -368,7 +365,7 @@ const RoadmapFlowInner: React.FC<Props> = ({
 
       {/* Zero-border full-bleed React Flow canvas (scales cleanly on mobile too!) */}
       <div
-        className={`rf-open-stage ${freeExplore ? 'is-free' : ''}`}
+        className={`rf-open-stage ${freeExplore ? 'is-free' : 'is-locked'}`}
         style={freeExplore ? undefined : { ['--rf-canvas-h' as string]: `${canvasHeight}px` }}
       >
         <ReactFlow
@@ -386,7 +383,9 @@ const RoadmapFlowInner: React.FC<Props> = ({
             }
           }}
           fitView
-          fitViewOptions={{ padding: 0.06, maxZoom: 1 }}
+          fitViewOptions={{ padding: 0.04, maxZoom: 1 }}
+          minZoom={0.2}
+          maxZoom={1.5}
           nodesDraggable={false}
           nodesConnectable={false}
           elementsSelectable={true}

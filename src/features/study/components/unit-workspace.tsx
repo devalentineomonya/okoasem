@@ -1,15 +1,12 @@
 import React from 'react';
 import { FileText, HelpCircle, Layers, Map } from 'lucide-react';
 import { parseAsString, parseAsStringLiteral, useQueryState } from 'nuqs';
-import { CourseUnit, UnitId } from '../types';
-import { NodeStatus, RoadmapCanvas } from './RoadmapCanvas';
-import { TopicDrawer } from './TopicDrawer';
-import { PastPapersView } from './PastPapersView';
-import { FlashcardsView, CardRating } from './FlashcardsView';
-import { QuizView } from './QuizView';
-
-const STUDY_TABS = ['notes', 'papers', 'flashcards', 'quiz'] as const;
-export type StudyTab = (typeof STUDY_TABS)[number];
+import { CardRating, CourseUnit, NodeStatus, STUDY_TABS, UnitId } from '@/types/course';
+import { RoadmapCanvas } from '@/features/study/features/roadmap/components/roadmap-canvas';
+import { TopicDrawer } from '@/features/study/features/roadmap/components/topic-drawer';
+import { PastPapersView } from '@/features/study/features/past-papers/components/past-papers-view';
+import { FlashcardsView } from '@/features/study/features/flashcards/components/flashcards-view';
+import { QuizView } from '@/features/study/features/quiz/components/quiz-view';
 
 interface Props {
   unit: CourseUnit;

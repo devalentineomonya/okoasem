@@ -11,17 +11,14 @@ import {
   Heart,
   BookOpen,
   Sigma,
-  Maximize2,
-  Minimize2,
   PlayCircle,
 } from 'lucide-react';
-import { CourseUnit, StudyModule } from '../types';
-import { InteractiveDiagram } from './InteractiveDiagrams';
-import { MathFormula, MathText, RichLine } from './MathText';
-import { StructuredQuestion } from './StructuredQuestion';
-import { CodeDisplay } from './CodeDisplay';
-import { NodeStatus } from './RoadmapCanvas';
-import { resolveMediaUrl } from '../lib/media';
+import { CourseUnit, NodeStatus, StudyModule } from '@/types/course';
+import { InteractiveDiagram } from '@/features/study/components/diagrams/interactive-diagrams';
+import { MathFormula, MathText, RichLine } from '@/components/math-text';
+import { StructuredQuestion } from '@/components/structured-question';
+import { CodeDisplay } from '@/components/code-display';
+import { resolveMediaUrl } from '@/lib/media';
 
 interface Props {
   unit: CourseUnit;
@@ -45,7 +42,6 @@ export const TopicDrawer: React.FC<Props> = ({
   onSelectModule,
 }) => {
   const [openAnswers, setOpenAnswers] = useState<Record<string, boolean>>({});
-  const [isFullscreen, setIsFullscreen] = useState(false);
   const [playbackRate, setPlaybackRate] = useState(1);
   const bodyRef = React.useRef<HTMLDivElement>(null);
   const videoRef = React.useRef<HTMLVideoElement>(null);
@@ -114,13 +110,13 @@ export const TopicDrawer: React.FC<Props> = ({
   const nextMod = idx < unit.modules.length - 1 ? unit.modules[idx + 1] : null;
 
   return (
-    <div className={`drawer-backdrop ${isFullscreen ? 'is-full' : ''}`} onClick={onClose}>
+    <div className="drawer-backdrop" onClick={onClose}>
       <aside
-        className={`drawer-panel ${isFullscreen ? 'is-fullscreen' : ''}`}
+        className="drawer-panel"
         onClick={(e) => e.stopPropagation()}
         aria-label={module.title}
       >
-        {/* Calm Sticky Drawer Header with Maximize/Minimize (matches AiDrawer!) */}
+        {/* Calm Sticky Drawer Header */}
         <div className="drawer-head">
           <div className="drawer-status-bar">
             {(['todo', 'progress', 'done'] as const).map((st) => (
@@ -139,15 +135,6 @@ export const TopicDrawer: React.FC<Props> = ({
           <div className="drawer-head-actions">
             <button
               type="button"
-              className="drawer-icon-btn drawer-fullscreen-btn"
-              title={isFullscreen ? 'Restore drawer' : 'Fullscreen drawer'}
-              aria-label={isFullscreen ? 'Restore drawer' : 'Fullscreen drawer'}
-              onClick={() => setIsFullscreen((f) => !f)}
-            >
-              {isFullscreen ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
-            </button>
-            <button
-              type="button"
               className="drawer-icon-btn"
               onClick={onClose}
               title="Close (Esc)"
@@ -160,7 +147,7 @@ export const TopicDrawer: React.FC<Props> = ({
 
         {/* Scrollable Calm Content */}
         <div className="drawer-body" ref={bodyRef}>
-          <div className={isFullscreen ? 'drawer-content-centered' : undefined}>
+          <div>
           {/* Top-of-drawer 16:9 Narrated Explainer Video (matches roadmap.sh drawer!) */}
           {module.videoUrl && (
             <div className="drawer-video-card">

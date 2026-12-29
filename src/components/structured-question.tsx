@@ -1,6 +1,6 @@
 import React from 'react';
-import { PastQuestion } from '../types';
-import { MathText } from './MathText';
+import { PastQuestion } from '@/types/course';
+import { MathText } from '@/components/math-text';
 
 interface Props {
   q: PastQuestion;

@@ -14,7 +14,7 @@ import {
   Legend,
   ZAxis,
 } from 'recharts';
-import { MathText } from './MathText';
+import { MathText } from '@/components/math-text';
 
 /* ============================================================================
    1. Interactive ROC Curve Chart (Data Analytics 2022/23 Q5b — 12 Marks)
@@ -40,9 +40,9 @@ export const RocCurveChart: React.FC = () => {
       <div className="diagram-head">
         <span className="diagram-label">Recharts · ROC Curve (TPR vs FPR — COVID Detector Rounds 1–6)</span>
       </div>
-      <div style={{ width: '100%', height: 260 }}>
-        <ResponsiveContainer>
-          <ScatterChart margin={{ top: 14, right: 20, bottom: 24, left: 8 }}>
+      <div className="chart-frame" style={{ width: '100%', height: 250 }}>
+        <ResponsiveContainer width="100%" height="100%">
+          <ScatterChart margin={{ top: 8, right: 10, bottom: 22, left: -12 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" />
             <XAxis
               type="number"
@@ -50,8 +50,8 @@ export const RocCurveChart: React.FC = () => {
               name="FPR"
               domain={[0, 1]}
               tickCount={6}
-              label={{ value: 'False Positive Rate (FPR)', position: 'insideBottom', offset: -14, fontSize: 11.5 }}
-              tick={{ fontSize: 11 }}
+              label={{ value: 'FPR', position: 'insideBottom', offset: -12, fontSize: 11 }}
+              tick={{ fontSize: 10.5 }}
             />
             <YAxis
               type="number"
@@ -59,23 +59,23 @@ export const RocCurveChart: React.FC = () => {
               name="TPR"
               domain={[0, 1]}
               tickCount={6}
-              label={{ value: 'TPR (Recall)', angle: -90, position: 'insideLeft', fontSize: 11.5 }}
-              tick={{ fontSize: 11 }}
+              width={40}
+              tick={{ fontSize: 10.5 }}
             />
             <Tooltip
               cursor={{ strokeDasharray: '3 3' }}
               formatter={(value: unknown, name: unknown) => [Number(value).toFixed(2), String(name)]}
             />
-            <Legend verticalAlign="top" height={28} wrapperStyle={{ fontSize: 12 }} />
+            <Legend verticalAlign="top" wrapperStyle={{ fontSize: 11, paddingBottom: 6 }} />
             <Scatter
-              name="Random Baseline (AUC = 0.5)"
+              name="Random (AUC 0.5)"
               data={baselineData}
               fill="#94a3b8"
               line={{ stroke: '#94a3b8', strokeDasharray: '5 5', strokeWidth: 1.8 }}
               shape={() => <g />}
             />
             <Scatter
-              name="Detector Rounds (R1–R6)"
+              name="Rounds (R1–R6)"
               data={rocPoints}
               fill="#0f766e"
               line={{ stroke: '#0f766e', strokeWidth: 2.2 }}
@@ -114,18 +114,18 @@ export const NormalCurvesChart: React.FC = () => {
       <div className="diagram-head">
         <span className="diagram-label">Recharts · Normal Distribution Spread (σ₁ &lt; σ₂ &lt; σ₃)</span>
       </div>
-      <div style={{ width: '100%', height: 245 }}>
-        <ResponsiveContainer>
-          <LineChart data={data} margin={{ top: 10, right: 20, bottom: 16, left: 0 }}>
+      <div className="chart-frame" style={{ width: '100%', height: 235 }}>
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart data={data} margin={{ top: 8, right: 10, bottom: 16, left: -12 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" />
-            <XAxis dataKey="x" tick={{ fontSize: 11 }} label={{ value: 'Standard deviations from mean (μ = 0)', position: 'insideBottom', offset: -10, fontSize: 11 }} />
-            <YAxis tick={{ fontSize: 11 }} />
+            <XAxis dataKey="x" tick={{ fontSize: 10.5 }} label={{ value: 'SD from mean (μ = 0)', position: 'insideBottom', offset: -10, fontSize: 10.5 }} />
+            <YAxis width={40} tick={{ fontSize: 10.5 }} />
             <Tooltip />
-            <Legend verticalAlign="top" height={28} wrapperStyle={{ fontSize: 12 }} />
+            <Legend verticalAlign="top" wrapperStyle={{ fontSize: 11, paddingBottom: 6 }} />
             <ReferenceLine x={0} stroke="var(--ink-3)" strokeDasharray="3 3" />
-            <Line type="monotone" dataKey="s1" name="Curve 1 (σ₁ = 0.7 — Narrowest)" stroke="#1d4ed8" strokeWidth={2.4} dot={false} />
-            <Line type="monotone" dataKey="s2" name="Curve 2 (σ₂ = 1.3 — Medium)" stroke="#0f766e" strokeWidth={2.2} dot={false} />
-            <Line type="monotone" dataKey="s3" name="Curve 3 (σ₃ = 2.3 — Widest)" stroke="#b45309" strokeWidth={2.2} dot={false} />
+            <Line type="monotone" dataKey="s1" name="σ₁ = 0.7 (Narrow)" stroke="#1d4ed8" strokeWidth={2.4} dot={false} />
+            <Line type="monotone" dataKey="s2" name="σ₂ = 1.3 (Med)" stroke="#0f766e" strokeWidth={2.2} dot={false} />
+            <Line type="monotone" dataKey="s3" name="σ₃ = 2.3 (Wide)" stroke="#b45309" strokeWidth={2.2} dot={false} />
           </LineChart>
         </ResponsiveContainer>
       </div>
@@ -179,16 +179,16 @@ export const RegressionChartLab: React.FC<{ accent: string }> = ({ accent }) => 
         </button>
       </div>
 
-      <div style={{ width: '100%', height: 220 }}>
-        <ResponsiveContainer>
-          <ComposedChart data={chartData} margin={{ top: 10, right: 20, bottom: 16, left: 0 }}>
+      <div className="chart-frame" style={{ width: '100%', height: 220 }}>
+        <ResponsiveContainer width="100%" height="100%">
+          <ComposedChart data={chartData} margin={{ top: 8, right: 10, bottom: 16, left: -12 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" />
-            <XAxis dataKey="x" type="number" domain={[0.5, 4.5]} tick={{ fontSize: 11 }} label={{ value: 'Advertising Spend (X)', position: 'insideBottom', offset: -10, fontSize: 11 }} />
-            <YAxis domain={[0, 12]} tick={{ fontSize: 11 }} label={{ value: 'Sales (Y)', angle: -90, position: 'insideLeft', fontSize: 11 }} />
+            <XAxis dataKey="x" type="number" domain={[0.5, 4.5]} tick={{ fontSize: 10.5 }} label={{ value: 'Ad Spend (X)', position: 'insideBottom', offset: -10, fontSize: 10.5 }} />
+            <YAxis domain={[0, 12]} width={36} tick={{ fontSize: 10.5 }} />
             <Tooltip />
-            <Legend verticalAlign="top" height={26} wrapperStyle={{ fontSize: 12 }} />
-            <Line type="linear" dataKey="predicted" name="OLS Line (ŷ = a + bX)" stroke={accent} strokeWidth={2.5} dot={{ r: 3 }} />
-            <Scatter dataKey="actual" name="Actual Observations (Y)" fill="#b45309" />
+            <Legend verticalAlign="top" wrapperStyle={{ fontSize: 11, paddingBottom: 6 }} />
+            <Line type="linear" dataKey="predicted" name="OLS Line" stroke={accent} strokeWidth={2.5} dot={{ r: 3 }} />
+            <Scatter dataKey="actual" name="Actual (Y)" fill="#b45309" />
           </ComposedChart>
         </ResponsiveContainer>
       </div>
@@ -349,20 +349,20 @@ export const KMeansChartStepper: React.FC = () => {
         </div>
       </div>
 
-      <div style={{ width: '100%', height: 240 }}>
-        <ResponsiveContainer>
-          <ScatterChart margin={{ top: 12, right: 20, bottom: 16, left: 0 }}>
+      <div className="chart-frame" style={{ width: '100%', height: 235 }}>
+        <ResponsiveContainer width="100%" height="100%">
+          <ScatterChart margin={{ top: 8, right: 10, bottom: 14, left: -14 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" />
-            <XAxis type="number" dataKey="x" domain={[0, 10]} tickCount={6} tick={{ fontSize: 11 }} name="X" />
-            <YAxis type="number" dataKey="y" domain={[0, 12]} tickCount={7} tick={{ fontSize: 11 }} name="Y" />
-            <ZAxis range={[70, 70]} />
+            <XAxis type="number" dataKey="x" domain={[0, 10]} tickCount={6} tick={{ fontSize: 10.5 }} name="X" />
+            <YAxis type="number" dataKey="y" domain={[0, 12]} tickCount={7} width={36} tick={{ fontSize: 10.5 }} name="Y" />
+            <ZAxis range={[65, 65]} />
             <Tooltip cursor={{ strokeDasharray: '3 3' }} />
-            <Legend verticalAlign="top" height={28} wrapperStyle={{ fontSize: 11.5 }} />
+            <Legend verticalAlign="top" wrapperStyle={{ fontSize: 11, paddingBottom: 6 }} />
             {cur.unassigned.length > 0 && <Scatter name="Unassigned" data={cur.unassigned} fill="#94a3b8" />}
-            <Scatter name="Cluster 1" data={cur.c1} fill="#1d4ed8" />
-            <Scatter name="Cluster 2" data={cur.c2} fill="#0f766e" />
-            <Scatter name="Cluster 3" data={cur.c3} fill="#b45309" />
-            <Scatter name="Centroids (M1–M3)" data={cur.centroids} fill="#dc2626" shape="diamond" />
+            <Scatter name="C1" data={cur.c1} fill="#1d4ed8" />
+            <Scatter name="C2" data={cur.c2} fill="#0f766e" />
+            <Scatter name="C3" data={cur.c3} fill="#b45309" />
+            <Scatter name="Centroids" data={cur.centroids} fill="#dc2626" shape="diamond" />
           </ScatterChart>
         </ResponsiveContainer>
       </div>

@@ -1,10 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { RotateCw, CheckCircle2, RefreshCw, Flame } from 'lucide-react';
 import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryState } from 'nuqs';
-import { CourseUnit } from '../types';
-import { MathText, RichLine } from './MathText';
-
-export type CardRating = 'again' | 'good' | 'mastered';
+import { CardRating, CourseUnit } from '@/types/course';
+import { MathText, RichLine } from '@/components/math-text';
 
 const FC_FILTERS = ['all', 'hot', 'review'] as const;
 

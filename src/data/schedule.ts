@@ -1,4 +1,4 @@
-import { CourseUnit, DayPlan } from '../types';
+import { CourseUnit, DayPlan } from '@/types/course';
 
 export const UPCOMING_UNITS: CourseUnit[] = [
   {

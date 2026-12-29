@@ -109,7 +109,8 @@ const MiniFlowShell: React.FC<{
         edges={edges}
         nodeTypes={DIAGRAM_NODE_TYPES}
         fitView
-        fitViewOptions={{ padding: 0.14 }}
+        fitViewOptions={{ padding: 0.1 }}
+        minZoom={0.2}
         nodesDraggable={false}
         nodesConnectable={false}
         elementsSelectable={false}

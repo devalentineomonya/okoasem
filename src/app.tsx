@@ -1,32 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router';
-import { Moon, Search, Sun } from 'lucide-react';
-import { PHASE_1_UNITS } from './data';
-import { UnitId } from './types';
-import { DashboardView } from './components/DashboardView';
-import { StudyTab, UnitWorkspace } from './components/UnitWorkspace';
-import { CardRating } from './components/FlashcardsView';
-import { NodeStatus } from './components/RoadmapCanvas';
-import { SearchModal } from './components/SearchModal';
-
-function usePersistedState<T>(key: string, initial: T): [T, React.Dispatch<React.SetStateAction<T>>] {
-  const [val, setVal] = useState<T>(() => {
-    try {
-      const saved = localStorage.getItem(key);
-      return saved ? (JSON.parse(saved) as T) : initial;
-    } catch {
-      return initial;
-    }
-  });
-  useEffect(() => {
-    try {
-      localStorage.setItem(key, JSON.stringify(val));
-    } catch {
-      // ignore storage quota errors
-    }
-  }, [key, val]);
-  return [val, setVal];
-}
+import { AppShell } from '@/components/layout/app-shell';
+import { PHASE_1_UNITS } from '@/data/courses';
+import { DashboardView } from '@/features/dashboard/components/dashboard-view';
+import { UnitWorkspace } from '@/features/study/components/unit-workspace';
+import { usePersistedState } from '@/hooks/use-persisted-state';
+import { CardRating, NodeStatus, StudyTab, UnitId } from '@/types/course';
 
 interface UnitRouteProps {
   theme: 'light' | 'dark';
@@ -131,59 +110,17 @@ export const App: React.FC = () => {
   const currentUnitId = activeUnitMatch?.[1];
 
   return (
-    <>
-      <header className="topbar">
-        <div className="topbar-inner">
-          <div className="topbar-left">
-            <button className="brand" onClick={() => navigate('/')}>
-              <span className="brand-mark">rm</span>
-              <span className="brand-title">sem1.roadmap</span>
-            </button>
-          </div>
-
-          <nav className="nav-pills" aria-label="Course roadmaps">
-            <button
-              className={`nav-pill ${isDashboard ? 'active' : ''}`}
-              onClick={() => navigate('/')}
-            >
-              Roadmaps
-            </button>
-            {PHASE_1_UNITS.map((u) => (
-              <button
-                key={u.id}
-                className={`nav-pill ${currentUnitId === u.id ? 'active' : ''}`}
-                onClick={() => openUnit(u.id, 'notes')}
-              >
-                <span className="nav-dot" style={{ background: u.accent }} />
-                <span>{u.shortName}</span>
-                <span className="nav-date-tag">
-                  {u.id === 'dwm' ? 'Jan 6' : u.id === 'da' ? 'Jan 7 AM' : 'Jan 7 PM'}
-                </span>
-              </button>
-            ))}
-          </nav>
-
-          <div className="topbar-actions">
-            <button
-              className="icon-btn"
-              title="Command menu (Ctrl+K or /)"
-              aria-label="Open command menu"
-              onClick={() => setSearchOpen(true)}
-            >
-              <Search size={15} />
-            </button>
-            <button
-              className="icon-btn"
-              title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-              aria-label="Toggle theme"
-              onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
-            >
-              {theme === 'light' ? <Moon size={15} /> : <Sun size={15} />}
-            </button>
-          </div>
-        </div>
-      </header>
-
+    <AppShell
+      isDashboard={isDashboard}
+      currentUnitId={currentUnitId}
+      theme={theme}
+      searchOpen={searchOpen}
+      onGoHome={() => navigate('/')}
+      onOpenUnit={openUnit}
+      onOpenSearch={() => setSearchOpen(true)}
+      onCloseSearch={() => setSearchOpen(false)}
+      onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+    >
       <Routes>
         <Route
           path="/"
@@ -221,16 +158,7 @@ export const App: React.FC = () => {
         />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-
-      <SearchModal
-        open={searchOpen}
-        theme={theme}
-        onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
-        onGoHome={() => navigate('/')}
-        onClose={() => setSearchOpen(false)}
-        onNavigate={(uId, tab, modId) => openUnit(uId, tab, modId)}
-      />
-    </>
+    </AppShell>
   );
 };
 

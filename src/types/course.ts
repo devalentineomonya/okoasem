@@ -141,3 +141,10 @@ export interface DayPlan {
   tasks: string[];
   badge: string;
 }
+
+export type NodeStatus = 'todo' | 'progress' | 'done';
+
+export type CardRating = 'again' | 'good' | 'mastered';
+
+export const STUDY_TABS = ['notes', 'papers', 'flashcards', 'quiz'] as const;
+export type StudyTab = (typeof STUDY_TABS)[number];
