@@ -58,7 +58,7 @@ export const QuizView: React.FC<Props> = ({ unit, bestScore, onSaveScore }) => {
     return (
       <div className="quiz-shell">
         <div className="quiz-card" style={{ textAlign: 'center', padding: 36 }}>
-          <Trophy size={42} color={unit.accent} />
+          <Trophy size={42} className="calm-blue" />
           <h2 style={{ fontFamily: 'var(--font-display)', margin: '12px 0 6px' }}>
             Drill Complete — {score} / {qs.length} ({pct}%)
           </h2>
@@ -67,7 +67,11 @@ export const QuizView: React.FC<Props> = ({ unit, bestScore, onSaveScore }) => {
               ? 'Exam-ready accuracy! Focus on writing structured Section B answers.'
               : 'Solid warm-up — review the missed explanations in the Core Notes and retake.'}
           </p>
-          <button className="btn-primary" style={{ background: unit.accent }} onClick={restart}>
+          <button
+            className="btn-primary"
+            style={{ background: unit.accent, color: '#ffffff', borderColor: 'transparent' }}
+            onClick={restart}
+          >
             <RotateCcw size={14} /> Retake Exam Drill
           </button>
         </div>
@@ -129,7 +133,11 @@ export const QuizView: React.FC<Props> = ({ unit, bestScore, onSaveScore }) => {
           >
             <strong>Explanation:</strong> <MathText text={current.explanation} />
             <div style={{ marginTop: 12, display: 'flex', justifyContent: 'flex-end' }}>
-              <button className="btn-primary" style={{ background: unit.accent }} onClick={next}>
+              <button
+                className="btn-primary"
+                style={{ background: unit.accent, color: '#ffffff', borderColor: 'transparent' }}
+                onClick={next}
+              >
                 {idx + 1 >= qs.length ? 'Finish Drill' : 'Next Question →'}
               </button>
             </div>
