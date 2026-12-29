@@ -321,9 +321,9 @@ const EtlPipelineExplorer: React.FC<{ accent: string }> = ({ accent }) => {
         targetPosition: s.id === 'dw' ? Position.Top : Position.Left,
         data: { label: s.label },
         style: {
-          background: s.id === selectedId ? '#ffff00' : '#ffe599',
-          color: '#000000',
-          border: '2px solid #000000',
+          background: s.id === selectedId ? 'var(--rm-yellow)' : 'var(--rm-sub)',
+          color: s.id === selectedId ? '#0f172a' : 'var(--ink)',
+          border: '2px solid var(--line-dark)',
           borderRadius: 5,
           fontSize: 11.5,
           fontWeight: 600,
@@ -452,7 +452,7 @@ const ConfusionMatrixLab: React.FC<{ accent: string }> = ({ accent }) => {
           ['F1-Score', `${(f1 * 100).toFixed(1)}%`, '2PR/(P+R)'],
         ].map(([lbl, val, f]) => (
           <div className="metric-pill-card" key={lbl}>
-            <div className="val" style={{ color: accent }}>{val}</div>
+            <div className="val calm-blue">{val}</div>
             <div className="lbl">{lbl}</div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-muted)' }}>{f}</div>
           </div>
@@ -689,9 +689,9 @@ const KbsArchitectureBlueprint: React.FC<{ accent: string }> = ({ accent }) => {
         targetPosition: p.id === 'kb' || p.id === 'ie' ? Position.Left : Position.Top,
         data: { label: p.name },
         style: {
-          background: p.id === activeId ? '#ffff00' : '#ffe599',
-          color: '#000000',
-          border: '2px solid #000000',
+          background: p.id === activeId ? 'var(--rm-yellow)' : 'var(--rm-sub)',
+          color: p.id === activeId ? '#0f172a' : 'var(--ink)',
+          border: '2px solid var(--line-dark)',
           borderRadius: 5,
           fontSize: 12,
           fontWeight: 600,
@@ -801,7 +801,7 @@ const ChainingTracer: React.FC<{ accent: string }> = ({ accent }) => {
         </div>
         <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', borderRadius: 9, padding: 12 }}>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-muted)', marginBottom: 6 }}>ACTIVE RULE STEP</div>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12.5, fontWeight: 600, color: accent }}>{cur.rule}</div>
+          <div className="calm-blue" style={{ fontFamily: 'var(--font-mono)', fontSize: 12.5, fontWeight: 600 }}>{cur.rule}</div>
         </div>
       </div>
 

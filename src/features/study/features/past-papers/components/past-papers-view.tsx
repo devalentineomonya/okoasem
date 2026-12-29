@@ -63,7 +63,7 @@ export const PastPapersView: React.FC<Props> = ({ unit, practicedIds, onTogglePr
     <div>
       {/* Calm Intelligence Strip */}
       <div className="calm-banner">
-        <Sparkles size={16} color="#2563eb" style={{ flexShrink: 0, marginTop: 2 }} />
+        <Sparkles size={16} className="calm-blue" style={{ flexShrink: 0, marginTop: 2 }} />
         <div>
           <strong>Exam Pattern Intelligence ({unit.paperCount} papers): </strong>
           <span>{unit.studyTip}</span>

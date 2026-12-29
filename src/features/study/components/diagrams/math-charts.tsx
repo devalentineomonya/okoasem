@@ -77,8 +77,8 @@ export const RocCurveChart: React.FC = () => {
             <Scatter
               name="Rounds (R1–R6)"
               data={rocPoints}
-              fill="#0f766e"
-              line={{ stroke: '#0f766e', strokeWidth: 2.2 }}
+              fill="#14b8a6"
+              line={{ stroke: '#14b8a6', strokeWidth: 2.4 }}
             />
           </ScatterChart>
         </ResponsiveContainer>
@@ -123,9 +123,9 @@ export const NormalCurvesChart: React.FC = () => {
             <Tooltip />
             <Legend verticalAlign="top" wrapperStyle={{ fontSize: 11, paddingBottom: 6 }} />
             <ReferenceLine x={0} stroke="var(--ink-3)" strokeDasharray="3 3" />
-            <Line type="monotone" dataKey="s1" name="σ₁ = 0.7 (Narrow)" stroke="#1d4ed8" strokeWidth={2.4} dot={false} />
-            <Line type="monotone" dataKey="s2" name="σ₂ = 1.3 (Med)" stroke="#0f766e" strokeWidth={2.2} dot={false} />
-            <Line type="monotone" dataKey="s3" name="σ₃ = 2.3 (Wide)" stroke="#b45309" strokeWidth={2.2} dot={false} />
+            <Line type="monotone" dataKey="s1" name="σ₁ = 0.7 (Narrow)" stroke="#3b82f6" strokeWidth={2.4} dot={false} />
+            <Line type="monotone" dataKey="s2" name="σ₂ = 1.3 (Med)" stroke="#14b8a6" strokeWidth={2.2} dot={false} />
+            <Line type="monotone" dataKey="s3" name="σ₃ = 2.3 (Wide)" stroke="#f59e0b" strokeWidth={2.2} dot={false} />
           </LineChart>
         </ResponsiveContainer>
       </div>
@@ -187,8 +187,8 @@ export const RegressionChartLab: React.FC<{ accent: string }> = ({ accent }) => 
             <YAxis domain={[0, 12]} width={36} tick={{ fontSize: 10.5 }} />
             <Tooltip />
             <Legend verticalAlign="top" wrapperStyle={{ fontSize: 11, paddingBottom: 6 }} />
-            <Line type="linear" dataKey="predicted" name="OLS Line" stroke={accent} strokeWidth={2.5} dot={{ r: 3 }} />
-            <Scatter dataKey="actual" name="Actual (Y)" fill="#b45309" />
+            <Line type="linear" dataKey="predicted" name="OLS Line" stroke="#3b82f6" strokeWidth={2.5} dot={{ r: 3 }} />
+            <Scatter dataKey="actual" name="Actual (Y)" fill="#f59e0b" />
           </ComposedChart>
         </ResponsiveContainer>
       </div>
@@ -208,7 +208,7 @@ export const RegressionChartLab: React.FC<{ accent: string }> = ({ accent }) => 
 
       <div className="metric-pills">
         <div className="metric-pill-card">
-          <div className="val" style={{ color: accent }}>{r2.toFixed(3)}</div>
+          <div className="val calm-blue">{r2.toFixed(3)}</div>
           <div className="lbl"><MathText text="$R^2$ Score" /></div>
         </div>
         <div className="metric-pill-card">
@@ -359,10 +359,10 @@ export const KMeansChartStepper: React.FC = () => {
             <Tooltip cursor={{ strokeDasharray: '3 3' }} />
             <Legend verticalAlign="top" wrapperStyle={{ fontSize: 11, paddingBottom: 6 }} />
             {cur.unassigned.length > 0 && <Scatter name="Unassigned" data={cur.unassigned} fill="#94a3b8" />}
-            <Scatter name="C1" data={cur.c1} fill="#1d4ed8" />
-            <Scatter name="C2" data={cur.c2} fill="#0f766e" />
-            <Scatter name="C3" data={cur.c3} fill="#b45309" />
-            <Scatter name="Centroids" data={cur.centroids} fill="#dc2626" shape="diamond" />
+            <Scatter name="C1" data={cur.c1} fill="#3b82f6" />
+            <Scatter name="C2" data={cur.c2} fill="#14b8a6" />
+            <Scatter name="C3" data={cur.c3} fill="#f59e0b" />
+            <Scatter name="Centroids" data={cur.centroids} fill="#ef4444" shape="diamond" />
           </ScatterChart>
         </ResponsiveContainer>
       </div>
