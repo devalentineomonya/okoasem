@@ -66,6 +66,9 @@ export interface StudyModule {
   };
   workedExample?: WorkedExample;
   diagramId?: DiagramId;
+  videoUrl?: string;
+  videoPoster?: string;
+  videoDuration?: string;
 }
 
 export interface PastQuestion {

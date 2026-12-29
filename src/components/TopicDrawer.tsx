@@ -13,6 +13,7 @@ import {
   Sigma,
   Maximize2,
   Minimize2,
+  PlayCircle,
 } from 'lucide-react';
 import { CourseUnit, StudyModule } from '../types';
 import { InteractiveDiagram } from './InteractiveDiagrams';
@@ -20,6 +21,7 @@ import { MathFormula, MathText, RichLine } from './MathText';
 import { StructuredQuestion } from './StructuredQuestion';
 import { CodeDisplay } from './CodeDisplay';
 import { NodeStatus } from './RoadmapCanvas';
+import { resolveMediaUrl } from '../lib/media';
 
 interface Props {
   unit: CourseUnit;
@@ -44,7 +46,9 @@ export const TopicDrawer: React.FC<Props> = ({
 }) => {
   const [openAnswers, setOpenAnswers] = useState<Record<string, boolean>>({});
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [playbackRate, setPlaybackRate] = useState(1);
   const bodyRef = React.useRef<HTMLDivElement>(null);
+  const videoRef = React.useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     if (!module || !focusSection || !bodyRef.current) return;
@@ -74,7 +78,15 @@ export const TopicDrawer: React.FC<Props> = ({
 
   useEffect(() => {
     setOpenAnswers({});
+    setPlaybackRate(1);
   }, [module?.id]);
+
+  const handleSpeedChange = (rate: number) => {
+    setPlaybackRate(rate);
+    if (videoRef.current) {
+      videoRef.current.playbackRate = rate;
+    }
+  };
 
   const relatedQuestions = useMemo(() => {
     if (!module) return [];
@@ -149,6 +161,52 @@ export const TopicDrawer: React.FC<Props> = ({
         {/* Scrollable Calm Content */}
         <div className="drawer-body" ref={bodyRef}>
           <div className={isFullscreen ? 'drawer-content-centered' : undefined}>
+          {/* Top-of-drawer 16:9 Narrated Explainer Video (matches roadmap.sh drawer!) */}
+          {module.videoUrl && (
+            <div className="drawer-video-card">
+              <div className="drawer-video-stage">
+                <video
+                  ref={videoRef}
+                  key={module.videoUrl}
+                  className="drawer-video-el"
+                  src={resolveMediaUrl(module.videoUrl)}
+                  poster={resolveMediaUrl(module.videoPoster)}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  onLoadedMetadata={() => {
+                    if (videoRef.current) {
+                      videoRef.current.playbackRate = playbackRate;
+                    }
+                  }}
+                />
+              </div>
+              <div className="drawer-video-bar">
+                <div className="drawer-video-info">
+                  <div className="drawer-video-title">
+                    <PlayCircle size={15} color="#2563eb" />
+                    <span>{module.title.replace(/^\d+\.\s*/, '')}</span>
+                  </div>
+                  <div className="drawer-video-sub">
+                    Visual explainer{module.videoDuration ? ` · ${module.videoDuration}` : ''}
+                  </div>
+                </div>
+                <div className="drawer-video-speeds" role="group" aria-label="Playback speed">
+                  {[1, 1.25, 1.5].map((rate) => (
+                    <button
+                      key={rate}
+                      type="button"
+                      className={`drawer-speed-btn ${playbackRate === rate ? 'is-active' : ''}`}
+                      onClick={() => handleSpeedChange(rate)}
+                    >
+                      {rate}x
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
           <div className="drawer-unit-crumb">
             <span>{unit.code}</span>
             <span>·</span>

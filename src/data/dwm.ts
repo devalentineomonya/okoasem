@@ -106,6 +106,9 @@ export const DWM_UNIT: CourseUnit = {
       title: '1. DW Fundamentals & OLTP vs OLAP',
       subtitle: 'Inmon 4 traits, Data Marts, DW vs Views, Implementation Challenges',
       highYield: true,
+      videoUrl: '/videos/dwm-m1.mp4',
+      videoPoster: '/videos/dwm-m1-poster.jpg',
+      videoDuration: '1:12',
       summary:
         'A Data Warehouse (Bill Inmon) is a subject-oriented, integrated, time-variant, and non-volatile collection of data supporting management decision-making. Unlike operational OLTP databases, it is optimized for read-only historical analytics.',
       keyPoints: [

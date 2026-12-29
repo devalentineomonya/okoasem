@@ -2,5 +2,11 @@ node_modules
 dist
 .wrangler
 .dev.vars
+.env
+.env.r2
 .DS_Store
 *.local
+public/videos/*.mp4
+public/videos/*.webm
+public/videos/*.jpg
+public/videos/*.png
