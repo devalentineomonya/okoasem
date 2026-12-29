@@ -1,5 +1,6 @@
 import React from 'react';
-import { Moon, Search, Sun } from 'lucide-react';
+import { Moon02Icon, Search01Icon, Sun03Icon } from '@hugeicons/core-free-icons';
+import { Icon } from '@/components/icon';
 import { PHASE_1_UNITS } from '@/data/courses';
 import { StudyTab, UnitId } from '@/types/course';
 import { CommandMenu } from './command-menu';
@@ -69,7 +70,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               aria-label="Open command menu"
               onClick={onOpenSearch}
             >
-              <Search size={15} />
+              <Icon icon={Search01Icon} size={15} />
             </button>
             <button
               className="icon-btn"
@@ -77,7 +78,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               aria-label="Toggle theme"
               onClick={onToggleTheme}
             >
-              {theme === 'light' ? <Moon size={15} /> : <Sun size={15} />}
+              <Icon icon={theme === 'light' ? Moon02Icon : Sun03Icon} size={15} />
             </button>
           </div>
         </div>

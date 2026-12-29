@@ -1,5 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, XCircle, RotateCcw, Trophy } from 'lucide-react';
+import {
+  CancelCircleIcon,
+  ChampionIcon,
+  CheckmarkCircle02Icon,
+  RefreshCcwIcon,
+} from '@hugeicons/core-free-icons';
+import { Icon } from '@/components/icon';
 import { CourseUnit } from '@/types/course';
 import { MathText } from '@/components/math-text';
 
@@ -58,7 +64,7 @@ export const QuizView: React.FC<Props> = ({ unit, bestScore, onSaveScore }) => {
     return (
       <div className="quiz-shell">
         <div className="quiz-card" style={{ textAlign: 'center', padding: 36 }}>
-          <Trophy size={42} className="calm-blue" />
+          <Icon icon={ChampionIcon} size={42} className="calm-blue" />
           <h2 style={{ fontFamily: 'var(--font-display)', margin: '12px 0 6px' }}>
             Drill Complete — {score} / {qs.length} ({pct}%)
           </h2>
@@ -72,7 +78,7 @@ export const QuizView: React.FC<Props> = ({ unit, bestScore, onSaveScore }) => {
             style={{ background: unit.accent, color: '#ffffff', borderColor: 'transparent' }}
             onClick={restart}
           >
-            <RotateCcw size={14} /> Retake Exam Drill
+            <Icon icon={RefreshCcwIcon} size={14} /> Retake Exam Drill
           </button>
         </div>
       </div>
@@ -114,8 +120,8 @@ export const QuizView: React.FC<Props> = ({ unit, bestScore, onSaveScore }) => {
                   {String.fromCharCode(65 + i)}.
                 </span>
                 <span style={{ flex: 1 }}><MathText text={opt} /></span>
-                {selected !== null && isCorrect && <CheckCircle2 size={17} color="var(--accent-green)" />}
-                {selected !== null && isChosen && !isCorrect && <XCircle size={17} color="var(--accent-red)" />}
+                {selected !== null && isCorrect && <Icon icon={CheckmarkCircle02Icon} size={17} color="var(--accent-green)" />}
+                {selected !== null && isChosen && !isCorrect && <Icon icon={CancelCircleIcon} size={17} color="var(--accent-red)" />}
               </button>
             );
           })}

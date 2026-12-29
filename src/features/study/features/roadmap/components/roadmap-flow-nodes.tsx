@@ -1,6 +1,7 @@
 import React from 'react';
 import { Handle, Position, NodeProps } from '@xyflow/react';
-import { Check, Play, FileText, HelpCircle } from 'lucide-react';
+import { File02Icon, HelpCircleIcon, PlayIcon, Tick02Icon } from '@hugeicons/core-free-icons';
+import { Icon } from '@/components/icon';
 import { NodeStatus } from '@/types/course';
 
 const hiddenHandleStyle: React.CSSProperties = {
@@ -66,7 +67,7 @@ export const CoreMilestoneNode: React.FC<NodeProps> = ({ data }) => {
       <AllHandles />
       {d.hasLab && (
         <span className="rm-inline-play" title="Includes interactive simulator">
-          <Play size={8} fill="currentColor" />
+          <Icon icon={PlayIcon} size={8} fill="currentColor" />
         </span>
       )}
       <span className="rf-yellow-label">{d.label}</span>
@@ -87,7 +88,7 @@ export const CoreMilestoneNode: React.FC<NodeProps> = ({ data }) => {
           d.onCycle(d.moduleId);
         }}
       >
-        <Check size={10} strokeWidth={3.2} />
+        <Icon icon={Tick02Icon} size={10} strokeWidth={2.8} />
       </button>
     </div>
   );
@@ -123,13 +124,13 @@ export const SubTopicNode: React.FC<NodeProps> = ({ data }) => {
       <AllHandles />
       {d.kind === 'lab' && (
         <span className="rm-inline-play">
-          <Play size={8} fill="currentColor" />
+          <Icon icon={PlayIcon} size={8} fill="currentColor" />
         </span>
       )}
       <span>{d.label}</span>
       {d.done && (
         <span className="rm-corner-badge rm-badge-green">
-          <Check size={9} strokeWidth={3.2} />
+          <Icon icon={Tick02Icon} size={9} strokeWidth={2.8} />
         </span>
       )}
     </div>
@@ -159,19 +160,19 @@ export const LegendBoxNode: React.FC<NodeProps> = () => (
   <div className="rf-info-box">
     <div className="rm-legend-row">
       <span className="rm-badge-circle rm-badge-purple">
-        <Check size={10} strokeWidth={3.2} />
+        <Icon icon={Tick02Icon} size={10} strokeWidth={2.8} />
       </span>
       <span>High-Yield Exam Repeat</span>
     </div>
     <div className="rm-legend-row">
       <span className="rm-badge-circle rm-badge-green">
-        <Check size={10} strokeWidth={3.2} />
+        <Icon icon={Tick02Icon} size={10} strokeWidth={2.8} />
       </span>
       <span>Mastered / Done</span>
     </div>
     <div className="rm-legend-row">
       <span className="rm-badge-circle rm-badge-dark">
-        <Play size={8} fill="#fff" />
+        <Icon icon={PlayIcon} size={8} fill="#fff" color="#fff" />
       </span>
       <span>Interactive Simulator</span>
     </div>
@@ -200,7 +201,7 @@ export const CheckpointCardNode: React.FC<NodeProps> = ({ data }) => {
           d.onAction();
         }}
       >
-        {d.kind === 'papers' ? <FileText size={12} /> : <HelpCircle size={12} />}
+        <Icon icon={d.kind === 'papers' ? File02Icon : HelpCircleIcon} size={12} />
         {d.buttonLabel}
       </button>
     </div>

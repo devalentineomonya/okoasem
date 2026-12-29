@@ -1,20 +1,21 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  X,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  Eye,
-  EyeOff,
-  Sparkles,
-  Star,
-  Heart,
-  BookOpen,
-  Sigma,
-  Maximize2,
-  Minimize2,
-  PlayCircle,
-} from 'lucide-react';
+  ArrowLeft01Icon,
+  ArrowRight01Icon,
+  BookOpen01Icon,
+  Cancel01Icon,
+  FavouriteIcon,
+  Maximize01Icon,
+  Minimize01Icon,
+  PlayCircle02Icon,
+  SigmaIcon,
+  SparklesIcon,
+  StarIcon,
+  Tick02Icon,
+  ViewIcon,
+  ViewOffSlashIcon,
+} from '@hugeicons/core-free-icons';
+import { Icon } from '@/components/icon';
 import { CourseUnit, NodeStatus, StudyModule } from '@/types/course';
 import { InteractiveDiagram } from '@/features/study/components/diagrams/interactive-diagrams';
 import { MathFormula, MathText, RichLine } from '@/components/math-text';
@@ -129,7 +130,7 @@ export const TopicDrawer: React.FC<Props> = ({
                 className={`drawer-st-btn ${status === st ? `active-${st}` : ''}`}
                 onClick={() => onSetStatus(module.id, st)}
               >
-                {st === 'done' && <Check size={12} strokeWidth={3} />}
+                {st === 'done' && <Icon icon={Tick02Icon} size={12} strokeWidth={2.5} />}
                 {st === 'todo' ? 'Pending' : st === 'progress' ? 'In Progress' : 'Done'}
               </button>
             ))}
@@ -143,7 +144,7 @@ export const TopicDrawer: React.FC<Props> = ({
               aria-label={isFullscreen ? 'Restore drawer' : 'Fullscreen drawer'}
               onClick={() => setIsFullscreen((f) => !f)}
             >
-              {isFullscreen ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
+              <Icon icon={isFullscreen ? Minimize01Icon : Maximize01Icon} size={15} />
             </button>
             <button
               type="button"
@@ -152,7 +153,7 @@ export const TopicDrawer: React.FC<Props> = ({
               title="Close (Esc)"
               aria-label="Close topic drawer"
             >
-              <X size={16} />
+              <Icon icon={Cancel01Icon} size={16} />
             </button>
           </div>
         </div>
@@ -183,7 +184,7 @@ export const TopicDrawer: React.FC<Props> = ({
               <div className="drawer-video-bar">
                 <div className="drawer-video-info">
                   <div className="drawer-video-title">
-                    <PlayCircle size={15} className="calm-blue" />
+                    <Icon icon={PlayCircle02Icon} size={15} className="calm-blue" />
                     <span>{module.title.replace(/^\d+\.\s*/, '')}</span>
                   </div>
                   <div className="drawer-video-sub">
@@ -225,7 +226,7 @@ export const TopicDrawer: React.FC<Props> = ({
               data-section-key="Interactive Lab"
             >
               <div className="calm-card-head calm-blue">
-                <Sparkles size={15} />
+                <Icon icon={SparklesIcon} size={15} />
                 <span>Interactive Visual Lab</span>
               </div>
               <InteractiveDiagram diagramId={module.diagramId} accent={unit.accent} />
@@ -235,7 +236,7 @@ export const TopicDrawer: React.FC<Props> = ({
           {/* Core Study Concepts Card */}
           <div className="calm-card">
             <div className="calm-card-head calm-slate">
-              <BookOpen size={15} />
+              <Icon icon={BookOpen01Icon} size={15} />
               <span>Core Concepts &amp; Definitions</span>
             </div>
             <div className="drawer-sections">
@@ -289,7 +290,7 @@ export const TopicDrawer: React.FC<Props> = ({
           {module.formulas && module.formulas.length > 0 && (
             <div className="calm-card">
               <div className="calm-card-head calm-purple">
-                <Sigma size={15} />
+                <Icon icon={SigmaIcon} size={15} />
                 <span>Key Formulas to Memorize</span>
               </div>
               <div className="formula-stack">
@@ -326,7 +327,7 @@ export const TopicDrawer: React.FC<Props> = ({
               data-section-key="Worked Exam Math"
             >
               <div className="calm-card-head calm-purple">
-                <Star size={15} fill="currentColor" />
+                <Icon icon={StarIcon} size={15} fill="currentColor" />
                 <span>Worked Exam Example</span>
               </div>
               <div className="calm-resource-top" style={{ marginBottom: 8 }}>
@@ -347,7 +348,7 @@ export const TopicDrawer: React.FC<Props> = ({
           {relatedQuestions.length > 0 && (
             <div className="calm-card">
               <div className="calm-card-head calm-green">
-                <Heart size={15} fill="currentColor" />
+                <Icon icon={FavouriteIcon} size={15} fill="currentColor" />
                 <span>Related Past-Paper Questions</span>
               </div>
               <div className="calm-qa-stack">
@@ -365,7 +366,7 @@ export const TopicDrawer: React.FC<Props> = ({
                         className="btn-link"
                         onClick={() => setOpenAnswers((p) => ({ ...p, [q.id]: !p[q.id] }))}
                       >
-                        {isOpen ? <EyeOff size={13} /> : <Eye size={13} />}
+                        <Icon icon={isOpen ? ViewOffSlashIcon : ViewIcon} size={13} />
                         {isOpen ? 'Hide model answer' : 'Reveal model answer'}
                       </button>
                       {isOpen && (
@@ -399,7 +400,7 @@ export const TopicDrawer: React.FC<Props> = ({
             disabled={!prevMod}
             onClick={() => prevMod && onSelectModule(prevMod.id)}
           >
-            <ChevronLeft size={15} /> {prevMod ? 'Previous topic' : 'Start'}
+            <Icon icon={ArrowLeft01Icon} size={15} /> {prevMod ? 'Previous topic' : 'Start'}
           </button>
 
           {status !== 'done' ? (
@@ -410,7 +411,7 @@ export const TopicDrawer: React.FC<Props> = ({
                 if (nextMod) onSelectModule(nextMod.id);
               }}
             >
-              <Check size={14} /> Mark Done {nextMod ? '& Next' : ''}
+              <Icon icon={Tick02Icon} size={14} /> Mark Done {nextMod ? '& Next' : ''}
             </button>
           ) : (
             <button
@@ -418,7 +419,7 @@ export const TopicDrawer: React.FC<Props> = ({
               disabled={!nextMod}
               onClick={() => nextMod && onSelectModule(nextMod.id)}
             >
-              {nextMod ? 'Next topic' : 'End of roadmap'} <ChevronRight size={15} />
+              {nextMod ? 'Next topic' : 'End of roadmap'} <Icon icon={ArrowRight01Icon} size={15} />
             </button>
           )}
         </div>

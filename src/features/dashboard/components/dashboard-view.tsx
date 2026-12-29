@@ -1,18 +1,20 @@
 import React from 'react';
 import {
-  ArrowRight,
-  ArrowUpRight,
-  BookOpen,
-  Calendar,
-  Clock,
-  Database,
-  FileText,
-  Brain,
-  BarChart3,
-  Lock,
-  Play,
-  CheckCircle2,
-} from 'lucide-react';
+  ArrowRight02Icon,
+  ArrowUpRight01Icon,
+  BarChartIcon,
+  BookOpen01Icon,
+  Brain02Icon,
+  Calendar03Icon,
+  CheckmarkCircle02Icon,
+  Clock01Icon,
+  DatabaseIcon,
+  File02Icon,
+  PlayIcon,
+  SquareLock02Icon,
+} from '@hugeicons/core-free-icons';
+import type { IconSvgElement } from '@hugeicons/react';
+import { Icon } from '@/components/icon';
 import { PHASE_1_UNITS, SEVEN_DAY_PLAN, UPCOMING_UNITS } from '@/data/courses';
 import { CardRating, NodeStatus, StudyTab, UnitId } from '@/types/course';
 
@@ -34,21 +36,21 @@ function daysUntil(iso: string): string {
   return days > 0 ? `${days}d ${hrs}h left` : `${hrs}h left`;
 }
 
-const UNIT_META: Record<string, { desc: string; iconBg: string; Icon: React.FC<{ size?: number; color?: string }> }> = {
+const UNIT_META: Record<string, { desc: string; iconBg: string; icon: IconSvgElement }> = {
   dwm: {
     desc: 'Inmon’s 4 traits, Three-Tier & ETL architecture, Star/Snowflake schemas, OLAP cube operations, KDD, Apriori, Decision Trees, and ANN/GA.',
     iconBg: '#3b82f6',
-    Icon: Database,
+    icon: DatabaseIcon,
   },
   da: {
     desc: 'Analytics lifecycle, Pandas & SQL cleaning, IQR outliers, Hypothesis testing/ANOVA, OLS linear regression, K-Means clustering, Confusion Matrix & ANNs.',
     iconBg: '#14b8a6',
-    Icon: BarChart3,
+    icon: BarChartIcon,
   },
   kbs: {
     desc: 'KBS architecture, DIKW & SECI, CommonKADS & CBR, Knowledge Acquisition, Semantic Nets/Frames, Propositional & FOL logic, Prolog, Chaining, DFS/BFS & Bayes/CF.',
     iconBg: '#a855f7',
-    Icon: Brain,
+    icon: Brain02Icon,
   },
 };
 
@@ -85,7 +87,7 @@ export const DashboardView: React.FC<Props> = ({
             const qaDone = u.pastQuestions.filter((q) => practicedQA[q.id]).length;
             const cardsDone = u.flashcards.filter((c) => flashcardRatings[c.id] === 'mastered').length;
             const meta = UNIT_META[u.id];
-            const IconComp = meta?.Icon ?? BookOpen;
+            const unitIcon = meta?.icon ?? BookOpen01Icon;
             const isNextUp = idx === 0;
 
             return (
@@ -102,14 +104,14 @@ export const DashboardView: React.FC<Props> = ({
                 {/* Left dark thumbnail tile (exact roadmap.sh course card style!) */}
                 <div className="exam-thumb">
                   <div className="exam-thumb-icon" style={{ background: meta?.iconBg || u.accent }}>
-                    <IconComp size={20} color="#ffffff" />
+                    <Icon icon={unitIcon} size={20} color="#ffffff" />
                   </div>
                   <div className="exam-thumb-title">{u.name}</div>
                   <div className="exam-thumb-meta">
                     {u.modules.length} topics · {u.paperCount} papers · {u.flashcards.length} cards
                   </div>
                   <span className="exam-thumb-play" aria-hidden="true">
-                    <Play size={11} fill="#0f172a" color="#0f172a" />
+                    <Icon icon={PlayIcon} size={11} fill="#0f172a" color="#0f172a" />
                   </span>
                 </div>
 
@@ -129,13 +131,13 @@ export const DashboardView: React.FC<Props> = ({
                   <div className="exam-card-footer">
                     <div className="exam-card-stats">
                       <span>
-                        <BookOpen size={14} /> <strong>{doneNodes}/{u.modules.length}</strong> Modules
+                        <Icon icon={BookOpen01Icon} size={14} /> <strong>{doneNodes}/{u.modules.length}</strong> Modules
                       </span>
                       <span>
-                        <FileText size={14} /> <strong>{qaDone}/{u.pastQuestions.length}</strong> Past Q&amp;As
+                        <Icon icon={File02Icon} size={14} /> <strong>{qaDone}/{u.pastQuestions.length}</strong> Past Q&amp;As
                       </span>
                       <span>
-                        <Clock size={14} /> {daysUntil(u.examDateISO)}
+                        <Icon icon={Clock01Icon} size={14} /> {daysUntil(u.examDateISO)}
                       </span>
                     </div>
 
@@ -150,7 +152,7 @@ export const DashboardView: React.FC<Props> = ({
                         Quiz ({bestQuizScores[u.id] ?? 0}%)
                       </button>
                       <button className="primary-cta-link" onClick={() => onOpenUnit(u.id, 'notes')}>
-                        Open roadmap <ArrowRight size={15} />
+                        Open roadmap <Icon icon={ArrowRight02Icon} size={15} />
                       </button>
                     </div>
                   </div>
@@ -174,19 +176,19 @@ export const DashboardView: React.FC<Props> = ({
               <div className="compact-course-top">
                 <h3 className="compact-course-title">{u.name}</h3>
                 <span className="circle-arrow-btn" title={`Unlocks in Phase ${u.phase}`}>
-                  <Lock size={14} />
+                  <Icon icon={SquareLock02Icon} size={14} />
                 </span>
               </div>
               <p className="compact-course-desc">{u.studyTip}</p>
               <div className="compact-course-foot">
                 <span>
-                  <BookOpen size={13} /> <strong>{u.noteCount}</strong> Notes
+                  <Icon icon={BookOpen01Icon} size={13} /> <strong>{u.noteCount}</strong> Notes
                 </span>
                 <span>
-                  <FileText size={13} /> <strong>{u.paperCount}</strong> Papers
+                  <Icon icon={File02Icon} size={13} /> <strong>{u.paperCount}</strong> Papers
                 </span>
                 <span>
-                  <Calendar size={13} /> {u.examDateLabel.replace(', 2027', '')}
+                  <Icon icon={Calendar03Icon} size={13} /> {u.examDateLabel.replace(', 2027', '')}
                 </span>
               </div>
             </div>
@@ -237,14 +239,14 @@ export const DashboardView: React.FC<Props> = ({
 
                 <div className="sprint-card-foot">
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                    <CheckCircle2 size={13} /> {doneTasks} of {p.tasks.length} completed
+                    <Icon icon={CheckmarkCircle02Icon} size={13} /> {doneTasks} of {p.tasks.length} completed
                   </span>
                   {p.unitIds.length === 1 && (
                     <button
                       className="subtle-open-link"
                       onClick={() => onOpenUnit(p.unitIds[0], 'notes')}
                     >
-                      Study <ArrowUpRight size={13} />
+                      Study <Icon icon={ArrowUpRight01Icon} size={13} />
                     </button>
                   )}
                 </div>

@@ -322,8 +322,8 @@ const EtlPipelineExplorer: React.FC<{ accent: string }> = ({ accent }) => {
         data: { label: s.label },
         style: {
           background: s.id === selectedId ? 'var(--rm-yellow)' : 'var(--rm-sub)',
-          color: s.id === selectedId ? '#0f172a' : 'var(--ink)',
-          border: '2px solid var(--line-dark)',
+          color: s.id === selectedId ? 'var(--rm-yellow-ink)' : 'var(--ink)',
+          border: `1.5px solid ${s.id === selectedId ? 'var(--rm-yellow-border)' : 'var(--line-dark)'}`,
           borderRadius: 5,
           fontSize: 11.5,
           fontWeight: 600,
@@ -690,8 +690,8 @@ const KbsArchitectureBlueprint: React.FC<{ accent: string }> = ({ accent }) => {
         data: { label: p.name },
         style: {
           background: p.id === activeId ? 'var(--rm-yellow)' : 'var(--rm-sub)',
-          color: p.id === activeId ? '#0f172a' : 'var(--ink)',
-          border: '2px solid var(--line-dark)',
+          color: p.id === activeId ? 'var(--rm-yellow-ink)' : 'var(--ink)',
+          border: `1.5px solid ${p.id === activeId ? 'var(--rm-yellow-border)' : 'var(--line-dark)'}`,
           borderRadius: 5,
           fontSize: 12,
           fontWeight: 600,

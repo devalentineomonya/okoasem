@@ -1,6 +1,7 @@
 import React, { memo, useState } from 'react';
 import { Highlight, type Language, themes } from 'prism-react-renderer';
-import { Check, Code2, Copy } from 'lucide-react';
+import { Copy01Icon, SourceCodeIcon, Tick02Icon } from '@hugeicons/core-free-icons';
+import { Icon } from '@/components/icon';
 
 interface CodeDisplayProps {
   title?: string;
@@ -43,7 +44,7 @@ export const CodeDisplay = memo(function CodeDisplay({
     <div className="prism-card">
       <div className="prism-card-head">
         <span className="prism-card-title">
-          <Code2 size={14} />
+          <Icon icon={SourceCodeIcon} size={14} />
           <span>{title || 'Code Example'}</span>
         </span>
         <div className="prism-card-actions">
@@ -54,7 +55,7 @@ export const CodeDisplay = memo(function CodeDisplay({
             onClick={handleCopy}
             title="Copy code"
           >
-            {copied ? <Check size={12} /> : <Copy size={12} />}
+            <Icon icon={copied ? Tick02Icon : Copy01Icon} size={12} />
             <span>{copied ? 'Copied' : 'Copy'}</span>
           </button>
         </div>

@@ -1,5 +1,6 @@
 import React from 'react';
-import { FileText, HelpCircle, Layers, Map } from 'lucide-react';
+import { File02Icon, HelpCircleIcon, Layers01Icon, MapsIcon } from '@hugeicons/core-free-icons';
+import { Icon } from '@/components/icon';
 import { parseAsString, parseAsStringLiteral, useQueryState } from 'nuqs';
 import { CardRating, CourseUnit, NodeStatus, STUDY_TABS, UnitId } from '@/types/course';
 import { RoadmapCanvas } from '@/features/study/features/roadmap/components/roadmap-canvas';
@@ -83,12 +84,12 @@ export const UnitWorkspace: React.FC<Props> = ({
           <div className="underline-tabs" role="tablist">
             {(
               [
-                ['notes', 'Roadmap', Map],
-                ['papers', `Past Papers (${unit.pastQuestions.length})`, FileText],
-                ['flashcards', `Flashcards (${unit.flashcards.length})`, Layers],
-                ['quiz', `Quiz (${unit.quiz.length})`, HelpCircle],
+                ['notes', 'Roadmap', MapsIcon],
+                ['papers', `Past Papers (${unit.pastQuestions.length})`, File02Icon],
+                ['flashcards', `Flashcards (${unit.flashcards.length})`, Layers01Icon],
+                ['quiz', `Quiz (${unit.quiz.length})`, HelpCircleIcon],
               ] as const
-            ).map(([id, label, Icon]) => (
+            ).map(([id, label, tabIcon]) => (
               <button
                 type="button"
                 key={id}
@@ -97,7 +98,7 @@ export const UnitWorkspace: React.FC<Props> = ({
                 className={`underline-tab ${activeTab === id ? 'active' : ''}`}
                 onClick={() => setActiveTab(id)}
               >
-                <Icon size={15} />
+                <Icon icon={tabIcon} size={15} />
                 <span>{label}</span>
               </button>
             ))}

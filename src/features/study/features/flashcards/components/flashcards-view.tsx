@@ -1,5 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { RotateCw, CheckCircle2, RefreshCw, Flame } from 'lucide-react';
+import {
+  CheckmarkCircle02Icon,
+  FireIcon,
+  RotateClockwiseIcon,
+  SkullIcon,
+} from '@hugeicons/core-free-icons';
+import { Icon } from '@/components/icon';
 import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryState } from 'nuqs';
 import { CardRating, CourseUnit } from '@/types/course';
 import { MathText, RichLine } from '@/components/math-text';
@@ -125,7 +131,7 @@ export const FlashcardsView: React.FC<Props> = ({ unit, ratings, onRate }) => {
 
       {!current ? (
         <div className="fc-empty-card">
-          <CheckCircle2 size={38} color="var(--green)" />
+          <Icon icon={CheckmarkCircle02Icon} size={38} color="var(--green)" />
           <h3 style={{ margin: '14px 0 8px' }}>Every card in this filter is mastered!</h3>
           <p style={{ color: 'var(--ink-2)', margin: '0 0 18px' }}>
             Switch back to All Cards for a quick retention sweep.
@@ -165,7 +171,7 @@ export const FlashcardsView: React.FC<Props> = ({ unit, ratings, onRate }) => {
                   <span className="fc-side-badges">
                     {current.highYield && (
                       <span className="soft-pill-purple" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                        <Flame size={10} /> High-Yield
+                        <Icon icon={FireIcon} size={11} /> High-Yield
                       </span>
                     )}
                     <span>QUESTION</span>
@@ -178,10 +184,15 @@ export const FlashcardsView: React.FC<Props> = ({ unit, ratings, onRate }) => {
 
                 <div className="fc-side-tag">
                   <span>
-                    Status: <strong>{ratings[current.id] ?? 'unseen'}</strong>
+                    Status:{' '}
+                    <strong>
+                      {ratings[current.id] === 'again'
+                        ? 'cooked'
+                        : ratings[current.id] ?? 'unseen'}
+                    </strong>
                   </span>
                   <span className="fc-flip-hint">
-                    <RotateCw size={12} /> Tap card or press Space
+                    <Icon icon={RotateClockwiseIcon} size={12} /> Tap card or press Space
                   </span>
                 </div>
               </div>
@@ -204,7 +215,7 @@ export const FlashcardsView: React.FC<Props> = ({ unit, ratings, onRate }) => {
                 <div className="fc-side-tag">
                   <span>Rate your recall below</span>
                   <span className="fc-flip-hint">
-                    <RotateCw size={12} /> Flip back
+                    <Icon icon={RotateClockwiseIcon} size={12} /> Flip back
                   </span>
                 </div>
               </div>
@@ -229,7 +240,7 @@ export const FlashcardsView: React.FC<Props> = ({ unit, ratings, onRate }) => {
                   className="btn-ink fc-btn fc-btn-primary"
                   onClick={() => setFlipped(true)}
                 >
-                  <RotateCw size={14} /> Flip &amp; Reveal Answer
+                  <Icon icon={RotateClockwiseIcon} size={14} /> Flip &amp; Reveal
                 </button>
                 <button
                   type="button"
@@ -249,7 +260,7 @@ export const FlashcardsView: React.FC<Props> = ({ unit, ratings, onRate }) => {
                   className="btn-flat fc-btn fc-rate-again"
                   onClick={() => handleRate('again')}
                 >
-                  <RefreshCw size={13} /> 1 · Again
+                  <Icon icon={SkullIcon} size={14} /> 1 · Cooked
                 </button>
                 <button
                   type="button"
@@ -263,7 +274,7 @@ export const FlashcardsView: React.FC<Props> = ({ unit, ratings, onRate }) => {
                   className="btn-ink fc-btn fc-rate-mastered"
                   onClick={() => handleRate('mastered')}
                 >
-                  <CheckCircle2 size={14} /> 3 · Mastered
+                  <Icon icon={CheckmarkCircle02Icon} size={14} /> 3 · Mastered
                 </button>
               </>
             )}

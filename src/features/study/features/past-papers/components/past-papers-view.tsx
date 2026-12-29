@@ -1,5 +1,14 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { Eye, EyeOff, CheckCircle2, FileText, Filter, ArrowUpRight, Sparkles } from 'lucide-react';
+import {
+  ArrowUpRight01Icon,
+  CheckmarkCircle02Icon,
+  File02Icon,
+  FilterHorizontalIcon,
+  SparklesIcon,
+  ViewIcon,
+  ViewOffSlashIcon,
+} from '@hugeicons/core-free-icons';
+import { Icon } from '@/components/icon';
 import { parseAsString, useQueryState } from 'nuqs';
 import { CourseUnit } from '@/types/course';
 import { InteractiveDiagram } from '@/features/study/components/diagrams/interactive-diagrams';
@@ -63,7 +72,7 @@ export const PastPapersView: React.FC<Props> = ({ unit, practicedIds, onTogglePr
     <div>
       {/* Calm Intelligence Strip */}
       <div className="calm-banner">
-        <Sparkles size={16} className="calm-blue" style={{ flexShrink: 0, marginTop: 2 }} />
+        <Icon icon={SparklesIcon} size={16} className="calm-blue" style={{ flexShrink: 0, marginTop: 2 }} />
         <div>
           <strong>Exam Pattern Intelligence ({unit.paperCount} papers): </strong>
           <span>{unit.studyTip}</span>
@@ -122,10 +131,10 @@ export const PastPapersView: React.FC<Props> = ({ unit, practicedIds, onTogglePr
 
               <div className="calm-hot-foot">
                 <span>
-                  <FileText size={13} /> {ht.count} of {ht.totalPapers} papers
+                  <Icon icon={File02Icon} size={13} /> {ht.count} of {ht.totalPapers} papers
                 </span>
                 <span className="calm-hot-action">
-                  {isActive ? 'Filtered' : 'View Q&As'} <ArrowUpRight size={13} />
+                  {isActive ? 'Filtered' : 'View Q&As'} <Icon icon={ArrowUpRight01Icon} size={13} />
                 </span>
               </div>
             </button>
@@ -144,7 +153,7 @@ export const PastPapersView: React.FC<Props> = ({ unit, practicedIds, onTogglePr
 
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            <Filter size={14} color="var(--ink-3)" />
+            <Icon icon={FilterHorizontalIcon} size={14} color="var(--ink-3)" />
             <select
               value={topics.includes(topicFilter) ? topicFilter : 'all'}
               onChange={(e) => setTopicFilter(e.target.value)}
@@ -165,7 +174,7 @@ export const PastPapersView: React.FC<Props> = ({ unit, practicedIds, onTogglePr
           </div>
 
           <button className="btn-flat" onClick={() => setShowAllAnswers((v) => !v)}>
-            {showAllAnswers ? <EyeOff size={14} /> : <Eye size={14} />}
+            <Icon icon={showAllAnswers ? ViewOffSlashIcon : ViewIcon} size={14} />
             {showAllAnswers ? 'Hide All' : 'Reveal All'}
           </button>
         </div>
@@ -203,7 +212,7 @@ export const PastPapersView: React.FC<Props> = ({ unit, practicedIds, onTogglePr
                   }
                 >
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                    <CheckCircle2 size={13} />
+                    <Icon icon={CheckmarkCircle02Icon} size={13} />
                     {isDone ? 'Practiced' : 'Mark Practiced'}
                   </span>
                 </button>
@@ -212,7 +221,7 @@ export const PastPapersView: React.FC<Props> = ({ unit, practicedIds, onTogglePr
               <StructuredQuestion q={q} />
 
               <button type="button" className="btn-flat" onClick={() => toggleAnswer(q.id)}>
-                {isOpen ? <EyeOff size={14} /> : <Eye size={14} />}
+                <Icon icon={isOpen ? ViewOffSlashIcon : ViewIcon} size={14} />
                 {isOpen ? 'Hide Model Answer' : 'Reveal Model Answer'}
               </button>
 

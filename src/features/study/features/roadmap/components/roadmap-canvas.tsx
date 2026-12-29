@@ -8,7 +8,8 @@ import {
   ReactFlowProvider,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
-import { Move, Lock } from 'lucide-react';
+import { Move01Icon, SquareLock02Icon } from '@hugeicons/core-free-icons';
+import { Icon } from '@/components/icon';
 import { parseAsBoolean, useQueryState } from 'nuqs';
 import { CourseUnit, NodeStatus, StudyTab, UnitId } from '@/types/course';
 import { PHASE_1_UNITS } from '@/data/courses';
@@ -24,7 +25,7 @@ interface Props {
   onJumpTab: (tab: StudyTab) => void;
 }
 
-const BLUE = '#2b78e4';
+const EDGE_COLOR = 'var(--rm-connector)';
 
 const solidEdge = (
   id: string,
@@ -40,7 +41,7 @@ const solidEdge = (
   target,
   targetHandle,
   type,
-  style: { stroke: BLUE, strokeWidth: 2.8 },
+  style: { stroke: EDGE_COLOR, strokeWidth: 2.5 },
 });
 
 const dottedEdge = (
@@ -58,8 +59,8 @@ const dottedEdge = (
   targetHandle,
   type,
   style: {
-    stroke: BLUE,
-    strokeWidth: 2.4,
+    stroke: EDGE_COLOR,
+    strokeWidth: 2.2,
     strokeDasharray: '2 6',
     strokeLinecap: 'round',
   },
@@ -352,12 +353,12 @@ const RoadmapFlowInner: React.FC<Props> = ({
             Click node to study · Right-click to mark done
           </span>
           <button
-            className={`chip-btn ${freeExplore ? 'active' : ''}`}
+            className={`chip-btn rm-pan-toggle ${freeExplore ? 'active' : ''}`}
             onClick={() => setFreeExplore((v) => !v)}
             title="Toggle interactive pan & zoom on the flowchart"
             style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
           >
-            {freeExplore ? <Move size={12} /> : <Lock size={12} />}
+            <Icon icon={freeExplore ? Move01Icon : SquareLock02Icon} size={12} />
             {freeExplore ? 'Pan & Zoom: ON' : 'Pan & Zoom: OFF'}
           </button>
         </div>

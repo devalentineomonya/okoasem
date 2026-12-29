@@ -1,17 +1,18 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Command as CommandIcon,
-  CornerDownLeft,
-  ArrowUp,
-  ArrowDown,
-  LayoutDashboard,
-  Sun,
-  Moon,
-  BookOpen,
-  FileText,
-  Layers,
-  Map as MapIcon,
-} from 'lucide-react';
+  ArrowDown02Icon,
+  ArrowTurnBackwardIcon,
+  ArrowUp02Icon,
+  BookOpen01Icon,
+  CommandIcon,
+  DashboardSquare01Icon,
+  File02Icon,
+  Layers01Icon,
+  MapsIcon,
+  Moon02Icon,
+  Sun03Icon,
+} from '@hugeicons/core-free-icons';
+import { Icon } from '@/components/icon';
 import { PHASE_1_UNITS } from '@/data/courses';
 import { UnitId } from '@/types/course';
 import { StudyTab } from '@/types/course';
@@ -193,17 +194,17 @@ export const CommandMenu: React.FC<Props> = ({
   const renderIcon = (kind: CmdItem['icon']) => {
     switch (kind) {
       case 'home':
-        return <LayoutDashboard size={15} />;
+        return <Icon icon={DashboardSquare01Icon} size={15} />;
       case 'theme':
-        return theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />;
+        return <Icon icon={theme === 'dark' ? Sun03Icon : Moon02Icon} size={15} />;
       case 'map':
-        return <MapIcon size={15} />;
+        return <Icon icon={MapsIcon} size={15} />;
       case 'module':
-        return <BookOpen size={15} />;
+        return <Icon icon={BookOpen01Icon} size={15} />;
       case 'paper':
-        return <FileText size={15} />;
+        return <Icon icon={File02Icon} size={15} />;
       case 'card':
-        return <Layers size={15} />;
+        return <Icon icon={Layers01Icon} size={15} />;
     }
   };
 
@@ -213,7 +214,7 @@ export const CommandMenu: React.FC<Props> = ({
     <div className="cmd-backdrop" onClick={onClose}>
       <div className="cmd-dialog" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Command menu">
         <div className="cmd-input-row">
-          <CommandIcon size={15} className="cmd-icon-muted" />
+          <Icon icon={CommandIcon} size={15} className="cmd-icon-muted" />
           <input
             ref={inputRef}
             className="cmd-input"
@@ -272,12 +273,12 @@ export const CommandMenu: React.FC<Props> = ({
 
         <div className="cmd-footer">
           <span className="cmd-foot-hint">
-            <span className="cmd-kbd-sm"><ArrowUp size={10} /></span>
-            <span className="cmd-kbd-sm"><ArrowDown size={10} /></span>
+            <span className="cmd-kbd-sm"><Icon icon={ArrowUp02Icon} size={10} /></span>
+            <span className="cmd-kbd-sm"><Icon icon={ArrowDown02Icon} size={10} /></span>
             <span>navigate</span>
           </span>
           <span className="cmd-foot-hint">
-            <span className="cmd-kbd-sm"><CornerDownLeft size={10} /></span>
+            <span className="cmd-kbd-sm"><Icon icon={ArrowTurnBackwardIcon} size={10} /></span>
             <span>select</span>
           </span>
         </div>
