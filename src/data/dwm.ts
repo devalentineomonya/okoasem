@@ -172,6 +172,9 @@ export const DWM_UNIT: CourseUnit = {
       subtitle: 'Inmon vs Kimball, Staging, Full vs Incremental Load, Pipelining',
       highYield: true,
       diagramId: 'dwm-etl',
+      videoUrl: '/videos/dwm-m2.mp4',
+      videoPoster: '/videos/dwm-m2-poster.jpg',
+      videoDuration: '0:44',
       summary:
         'Enterprise DWs follow a Three-Tier Architecture (DW Server → OLAP Server → Front-End BI/Mining) fed by an Extract-Transform-Load (ETL) pipeline through a dedicated Staging Area.',
       keyPoints: [
@@ -208,6 +211,9 @@ export const DWM_UNIT: CourseUnit = {
       subtitle: 'Star, Snowflake, Fact Constellation, Grain & Snapshot Fact Tables',
       highYield: true,
       diagramId: 'dwm-schema',
+      videoUrl: '/videos/dwm-m3.mp4',
+      videoPoster: '/videos/dwm-m3-poster.jpg',
+      videoDuration: '0:47',
       summary:
         'Dimensional modeling organizes analytical data into quantitative Fact Tables (measures + foreign keys) surrounded by descriptive Dimension Tables (who, what, where, when) with concept hierarchies.',
       keyPoints: [
@@ -249,6 +255,9 @@ export const DWM_UNIT: CourseUnit = {
       subtitle: 'Roll-up, Drill-down, Slice, Dice, Pivot, ROLAP/MOLAP/HOLAP',
       highYield: true,
       diagramId: 'dwm-olap',
+      videoUrl: '/videos/dwm-m4.mp4',
+      videoPoster: '/videos/dwm-m4-poster.jpg',
+      videoDuration: '0:47',
       summary:
         'A Data Cube models facts across n dimensions (generating 2ⁿ cuboids from the n-D base cuboid to the 0-D apex cuboid). Analysts interactively navigate cubes using five core OLAP operations.',
       keyPoints: [
@@ -293,6 +302,9 @@ WHERE ([Location].[Nairobi])`,
       subtitle: '7 KDD Steps, Missing Data, Binning, Outliers vs Noise, Normalization',
       highYield: true,
       diagramId: 'dwm-kdd',
+      videoUrl: '/videos/dwm-m5.mp4',
+      videoPoster: '/videos/dwm-m5-poster.jpg',
+      videoDuration: '0:46',
       summary:
         'Data Mining extracts novel, valid, actionable patterns at the intersection of statistics, ML, AI, and databases. It sits as Step 5 inside the 7-step KDD pipeline, preceded by Data Preprocessing (Steps 1–4).',
       keyPoints: [
@@ -340,6 +352,9 @@ WHERE ([Location].[Nairobi])`,
       title: '6. Association Rules: Apriori & FP-Growth',
       subtitle: 'Support, Confidence, Lift, Downward Closure & Candidate-Free Trees',
       highYield: true,
+      videoUrl: '/videos/dwm-m6.mp4',
+      videoPoster: '/videos/dwm-m6-poster.jpg',
+      videoDuration: '0:47',
       summary:
         'Association rule mining discovers items that frequently co-occur in transactions (Market Basket Analysis). Apriori uses the downward-closure property to prune candidates; FP-Growth avoids candidate generation entirely.',
       keyPoints: [
@@ -394,6 +409,9 @@ WHERE ([Location].[Nairobi])`,
       title: '7. Classification, Clustering, ANN & Genetic Algorithms',
       subtitle: 'Decision Trees (Entropy/Gini), Naive Bayes, K-Means vs K-Medoids, Backprop & GA',
       highYield: true,
+      videoUrl: '/videos/dwm-m7.mp4',
+      videoPoster: '/videos/dwm-m7-poster.jpg',
+      videoDuration: '0:49',
       summary:
         'Covers supervised classification (Decision Trees, Naive Bayes), unsupervised clustering (K-Means, K-Medoids, Hierarchical), distance metrics, and evolutionary/neural mining techniques heavily tested in SPE 2306.',
       keyPoints: [
@@ -446,6 +464,9 @@ WHERE ([Location].[Nairobi])`,
       id: 'dwm-m8',
       title: '8. Metadata, Fraud Outliers, Evaluation & Web/Text Mining',
       subtitle: 'Metadata types, Canned queries, Confusion Matrix, Text & Web Mining',
+      videoUrl: '/videos/dwm-m8.mp4',
+      videoPoster: '/videos/dwm-m8-poster.jpg',
+      videoDuration: '0:45',
       summary:
         'Enterprise DWs rely on Metadata repositories, canned queries, indexing, and RBAC security, while modern mining extends to anomaly/fraud detection, text/web usage mining, and cloud streams.',
       keyPoints: [

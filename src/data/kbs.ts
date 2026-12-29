@@ -107,6 +107,9 @@ export const KBS_UNIT: CourseUnit = {
       subtitle: '6 Core Components, Phone Call Test, History & Conventional vs KBS',
       highYield: true,
       diagramId: 'kbs-arch',
+      videoUrl: '/videos/kbs-m1.mp4',
+      videoPoster: '/videos/kbs-m1-poster.jpg',
+      videoDuration: '0:39',
       summary:
         'A KBS explicitly separates domain Knowledge from Inference Control (Knowledge + Inference = Expert System). Its 6-component architecture and Firebaugh’s Phone Call Test appear in virtually every exam.',
       keyPoints: [
@@ -133,6 +136,9 @@ export const KBS_UNIT: CourseUnit = {
       title: '2. Understanding Knowledge & SECI Model',
       subtitle: 'DIKW Pyramid, Tacit/Explicit, Shallow/Deep, 5 Comprehension Levels',
       highYield: true,
+      videoUrl: '/videos/kbs-m2.mp4',
+      videoPoster: '/videos/kbs-m2-poster.jpg',
+      videoDuration: '0:47',
       summary:
         'Knowledge transforms contextualized Information into actionable rules and principles. Exams heavily test distinctions between Tacit/Explicit, Declarative/Procedural, and Shallow/Deep knowledge.',
       keyPoints: [
@@ -171,6 +177,9 @@ export const KBS_UNIT: CourseUnit = {
       title: '3. Knowledge Engineering, CommonKADS & CBR',
       subtitle: '6 CommonKADS Models, Verification/Validation/Evaluation & 4-R CBR Cycle',
       highYield: true,
+      videoUrl: '/videos/kbs-m3.mp4',
+      videoPoster: '/videos/kbs-m3-poster.jpg',
+      videoDuration: '0:41',
       summary:
         'Modern KE rejects naive "transfer/mining" in favor of CommonKADS model-based engineering (6 models across Context, Concept, and Artefact levels). Case-Based Reasoning (CBR) solves new cases via 4 Rs.',
       keyPoints: [
@@ -207,6 +216,9 @@ export const KBS_UNIT: CourseUnit = {
       title: '4. Knowledge Acquisition & Elicitation',
       subtitle: 'Bottlenecks, 5 KA Phases, Interviews, Protocol Analysis & Repertory Grid',
       highYield: true,
+      videoUrl: '/videos/kbs-m4.mp4',
+      videoPoster: '/videos/kbs-m4-poster.jpg',
+      videoDuration: '0:40',
       summary:
         'Knowledge Acquisition (KA) is the #1 bottleneck in KBS projects due to compiled tacit expertise. Master the 5 KA phases, interviewing strategies, Protocol Analysis, and Kelly’s Repertory Grid.',
       keyPoints: [
@@ -235,6 +247,9 @@ export const KBS_UNIT: CourseUnit = {
       subtitle: 'Semantic Nets, Frames + Daemons + OOP, Scripts, Production Rules & Ontologies',
       highYield: true,
       diagramId: 'kbs-semnet',
+      videoUrl: '/videos/kbs-m5.mp4',
+      videoPoster: '/videos/kbs-m5-poster.jpg',
+      videoDuration: '0:37',
       summary:
         'Good KR schemes satisfy Representational Adequacy, Inferential Adequacy, Inferential Efficiency, and Acquisitional Efficiency. Know how to draw Semantic Nets and write Production Rules from text.',
       keyPoints: [
@@ -273,6 +288,9 @@ export const KBS_UNIT: CourseUnit = {
       subtitle: 'Truth Tables, Quantifier Golden Rule, CNF, Description Logics & Prolog',
       highYield: true,
       diagramId: 'kbs-logic',
+      videoUrl: '/videos/kbs-m6.mp4',
+      videoPoster: '/videos/kbs-m6-poster.jpg',
+      videoDuration: '0:41',
       summary:
         'Tested in 100% of 2023–2025 papers! Master propositional truth tables, the ∀⇒ / ∃∧ quantifier rule, CNF Skolemization, Description Logics (TBox/ABox), and Prolog Horn clauses.',
       keyPoints: [
@@ -310,6 +328,9 @@ has_hooves(X) :- animal(X).`,
       subtitle: 'Forward vs Backward Chaining, Conflict Resolution, MP/Unification & DFS/BFS',
       highYield: true,
       diagramId: 'kbs-chaining',
+      videoUrl: '/videos/kbs-m7.mp4',
+      videoPoster: '/videos/kbs-m7-poster.jpg',
+      videoDuration: '0:39',
       summary:
         'The Inference Engine runs a Recognize–Act cycle (Match → Conflict Resolution → Act) using Forward or Backward chaining. Also master logical inference rules and DFS vs BFS complexity.',
       keyPoints: [
@@ -357,6 +378,9 @@ has_hooves(X) :- animal(X).`,
       title: '8. Reasoning Under Uncertainty (Chapter 11)',
       subtitle: 'Bayes Theorem, MYCIN Certainty Factors, Dempster-Shafer & Fuzzy Logic',
       highYield: false,
+      videoUrl: '/videos/kbs-m8.mp4',
+      videoPoster: '/videos/kbs-m8-poster.jpg',
+      videoDuration: '0:40',
       summary:
         'Real-world facts and rules are rarely 100% True or False. Chapter 11 covers four uncertainty formalisms: Bayesian Probability, Certainty Factors, Dempster-Shafer Evidence Intervals, and Fuzzy Logic.',
       keyPoints: [

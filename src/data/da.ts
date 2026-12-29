@@ -106,6 +106,9 @@ export const DA_UNIT: CourseUnit = {
       title: '1. Analytics Lifecycle, Big Data 4Vs & DSS',
       subtitle: '4 Analytics Types, Data Value Chain, Starbucks Case & Ethics',
       highYield: true,
+      videoUrl: '/videos/da-m1.mp4',
+      videoPoster: '/videos/da-m1-poster.jpg',
+      videoDuration: '0:39',
       summary:
         'Data Analytics spans four ascending maturity levels (Descriptive → Diagnostic → Predictive → Prescriptive), turning raw Big Data (Volume, Velocity, Variety, Veracity) into strategic Decision Support Systems (DSS).',
       keyPoints: [
@@ -140,6 +143,9 @@ export const DA_UNIT: CourseUnit = {
       title: '2. Data Cleaning, ETL & Feature Preprocessing',
       subtitle: '5 Quality Traits, Imputation, One-Hot Encoding, Scaling & Zero-Variance',
       highYield: true,
+      videoUrl: '/videos/da-m2.mp4',
+      videoPoster: '/videos/da-m2-poster.jpg',
+      videoDuration: '0:38',
       summary:
         'Cleaning fixes corrupted, duplicate, or missing records; Transformation reshapes data for ML (One-Hot Encoding, Standardization/Normalization, PCA). Always drop zero-variance constant features!',
       keyPoints: [
@@ -177,6 +183,9 @@ df = df.fillna('DATA_MISSING')`,
       subtitle: '1.5×IQR Fences, Boxplots, Covariance vs Correlation, p-value & ANOVA',
       highYield: true,
       diagramId: 'da-normal',
+      videoUrl: '/videos/da-m3.mp4',
+      videoPoster: '/videos/da-m3-poster.jpg',
+      videoDuration: '0:43',
       summary:
         'EDA uncovers distributions, spread, outliers, and variable relationships before modeling. Statistical inference uses p-values, Confidence Intervals, A/B tests, and ANOVA to test claims rigorously.',
       keyPoints: [
@@ -228,6 +237,9 @@ df = df.fillna('DATA_MISSING')`,
       subtitle: 'OLS Formulas, Residuals, R², MAE/MSE/RMSE, Linear vs Logistic & Python',
       highYield: true,
       diagramId: 'da-regression',
+      videoUrl: '/videos/da-m4.mp4',
+      videoPoster: '/videos/da-m4-poster.jpg',
+      videoDuration: '0:40',
       summary:
         'Ordinary Least Squares (OLS) fits the line ŷ = a + bX minimizing the Sum of Squared Errors (SSE). The OLS line always passes through (x̄, ȳ) and has Σeᵢ = 0.',
       keyPoints: [
@@ -287,6 +299,9 @@ print("R2:", r2_score(y, y_pred), "RMSE:", mean_squared_error(y, y_pred) ** 0.5)
       subtitle: 'Supervised vs Unsupervised vs RL, Confusion Matrix, ROC & Neuron Math',
       highYield: true,
       diagramId: 'da-confusion',
+      videoUrl: '/videos/da-m5.mp4',
+      videoPoster: '/videos/da-m5-poster.jpg',
+      videoDuration: '0:46',
       summary:
         'Supervised classifiers learn from labeled examples and are evaluated on held-out test data (to prevent overfitting) via Confusion Matrices, Precision/Recall/F1, and ROC curves. ANNs unlock non-linear pattern learning.',
       keyPoints: [
@@ -327,6 +342,9 @@ print("R2:", r2_score(y, y_pred), "RMSE:", mean_squared_error(y, y_pred) ** 0.5)
       subtitle: 'Euclidean Distance Iterations, Elbow Method, Silhouette & Personas',
       highYield: true,
       diagramId: 'da-kmeans',
+      videoUrl: '/videos/da-m6.mp4',
+      videoPoster: '/videos/da-m6-poster.jpg',
+      videoDuration: '0:42',
       summary:
         'K-Means partitions unlabeled data into K clusters minimizing Within-Cluster Sum of Squares (WCSS / Inertia). Analysts select K via the Elbow Method and manually interpret centroid personas.',
       keyPoints: [
@@ -363,6 +381,9 @@ print("R2:", r2_score(y, y_pred), "RMSE:", mean_squared_error(y, y_pred) ** 0.5)
       title: '7. Analytical SQL & Power BI Optimization',
       subtitle: 'WHERE vs HAVING, Date Aggregation & Star-Schema Model Tuning',
       highYield: true,
+      videoUrl: '/videos/da-m7.mp4',
+      videoPoster: '/videos/da-m7-poster.jpg',
+      videoDuration: '0:39',
       summary:
         'Recent 2024/25 and 2025/26 papers test analytical SQL aggregations (GROUP BY, HAVING, YEAR/MONTH) alongside Power BI visual choices and Star-Schema model size optimization.',
       keyPoints: [
@@ -406,6 +427,9 @@ HAVING AVG(Duration) > 115;`,
       title: '8. Python & Pandas Exam Idioms',
       subtitle: 'NumPy vs Lists, Series vs DataFrame, Filtering, Joins & load_iris',
       highYield: true,
+      videoUrl: '/videos/da-m8.mp4',
+      videoPoster: '/videos/da-m8-poster.jpg',
+      videoDuration: '0:40',
       summary:
         'Python and Pandas snippets appear in Q1 of every single Data Analytics exam. Memorize boolean masking with & / .isin(), pd.merge() joins, load_iris(), and apply/lambda.',
       keyPoints: [
